@@ -1,0 +1,15 @@
+{% include 'header.html' %}
+
+    <div class="container text-center my-5">
+        <h1 class="text-center mt-6" style="color: #ffda16;font-family: Merriweather, serif;">Welcome to Coffee &amp; WiFi London 🇬🇧</h1>
+        <h5 class="text-center" style="color: #31d023">Your go-to guide for finding the best laptop-friendly cafés in the city</h5>
+        <p class="text-center text-white mt-4 mx-4 mx-lg-7 mx-xl-10">We know how important it is to have reliable Wi-Fi, a handy wall socket, and a great cup of coffee when you’re working on the go. That’s why we’ve curated a list of spots where you can settle in, stay connected, and feel comfortable while getting things done.<br><br>Whether you’re a freelancer, a student, or just someone who loves a good café vibe while working, you’ll find plenty of options here. So grab your laptop and discover the perfect place to be productive in London.<br><br>There is an API Documentation for this website which is available&nbsp;
+            <a class="sitelink" href="#" target="_blank" style="color: #31d023">here</a>&nbsp;
+        </p>
+        <h6 class="text-center text-white mb-4 mx-4">
+            <strong>Find your spot, plug in, and let the coffee fuel your flow ☕️</strong>
+        </h6>
+        <a class="btn btn-primary btn-lg text-nowrap" role="button" href={{ url_for('all_cafes') }}>Show Me Those Cafés ...</a>
+    </div>
+
+{% include 'footer.html' %}

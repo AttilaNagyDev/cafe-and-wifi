@@ -1,0 +1,84 @@
+{% include 'header.html' %}
+
+    <div class="container mt-4 mb-5">
+        <h1 class="text-center mt-6" style="color: #ffda16;font-family: Merriweather, serif;">
+            All Cafés
+        </h1>
+        <h5 class="text-center text-success mb-5">
+            <span style="color: #31d023">Here is the full list of Cafés that has been collected by our highly appreciated community
+            </span>
+        </h5>
+        <div class="row gy-4 row-cols-1 row-cols-md-2 row-cols-xl-3">
+
+            {% for cafe in cafes %}
+                <div class="col">
+                    <div class="card" style="box-shadow: 3px 3px 10px 0 #000000;border-radius: 10px;">
+                        <img class="object-fit-cover card-img-top w-100 d-block" style="height: 200px;border-radius: 10px 10px 0 0;" alt="Cafe Image" src="{{ cafe.img_url }}" >
+                        <div class="card-body px-3 py-3" style="background: #20282f;border-radius: 7px;">
+                            <h4 class="fw-bold text-center mb-2" style="font-family: Merriweather, serif;color: #ffda16;">{{ cafe.name }}</h4>
+                            <h6 class="text-center text-body mb-3">{{ cafe.location }}</h6>
+                            <h6 class="text-center my-2"><a class="text-decoration-none text-start link-success"  target="_blank" href={{ cafe.map_url }}><i class="fa fa-map-marker text-danger"></i>&nbsp; Maps</a></h6>
+                            <div class="d-table w-100 ms-auto me-auto mt-3 px-0">
+
+                                <div class="d-table-row w-100">
+
+                                    {% if cafe.has_wifi == 0 %}
+                                        <div class="text-nowrap text-dark-emphasis d-table-cell w-50">
+                                    {% elif cafe.has_wifi == 1 %}
+                                        <div class="text-nowrap text-white d-table-cell w-50">
+                                    {% endif %}
+                                        <p class="text-center mb-2" title="WiFi Availability"><i class="fa fa-wifi"></i><br>WiFi</p>
+                                    </div>
+
+                                    {% if cafe.has_sockets == 0 %}
+                                        <div class="text-nowrap text-dark-emphasis d-table-cell w-50">
+                                    {% elif cafe.has_sockets == 1 %}
+                                        <div class="text-nowrap text-white d-table-cell w-50">
+                                    {% endif %}
+                                        <p class="text-center mb-2" title="Wall Socket Availability"><i class="fa fa-plug"></i><br>Sockets</p>
+                                    </div>
+
+                                </div>
+
+                                <div class="d-table-row w-100">
+
+                                    {% if cafe.has_toilet == 0 %}
+                                        <div class="text-nowrap text-dark-emphasis d-table-cell w-50">
+                                    {% elif cafe.has_toilet == 1 %}
+                                        <div class="text-nowrap text-white d-table-cell w-50">
+                                    {% endif %}
+                                        <p class="text-center mb-2" title="Toilet Availability"><i class="fas fa-toilet-paper"></i><br>Toilet</p>
+                                    </div>
+
+                                    {% if cafe.can_take_calls == 0 %}
+                                        <div class="text-nowrap text-dark-emphasis d-table-cell w-50">
+                                    {% elif cafe.can_take_calls == 1 %}
+                                        <div class="text-nowrap text-white d-table-cell w-50">
+                                    {% endif %}
+                                    <div class="text-nowrap text-white d-table-cell w-50">
+                                        <p class="text-center mb-2" title="Safe To Take Calls"><i class="fa fa-phone"></i><br>Can Take Calls</p>
+                                    </div>
+
+                                </div>
+
+                                <div class="d-table-row w-100">
+
+                                    <div class="text-nowrap text-white d-table-cell w-50">
+                                        <p class="text-center" title="Seats Availability"><i class="fas fa-chair"></i><br>{{ cafe.seats }}</p>
+                                    </div>
+
+                                    <div class="text-nowrap text-white d-table-cell w-50">
+                                        <p class="text-center" title="Coffee Price"><i class="fa fa-coffee"></i><br>{{ cafe.coffee_price }}</p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+{% include 'footer.html' %}

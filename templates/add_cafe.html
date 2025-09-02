@@ -1,0 +1,34 @@
+{% include 'header.html' %}
+
+    <div class="container mt-4 mb-5">
+        <h1 class="text-center mt-6" style="color: #ffda16;font-family: Merriweather, serif;">Add Café</h1>
+        <h5 class="text-center text-success mb-5" style="--bs-success: #31d023;--bs-success-rgb: 49,208,35;">Found a new Café? Please share with us 🤩</h5>
+        <form class="text-center mx-4 mx-lg-7 mx-xl-10 px-xl-4 px-xxl-8">
+            <input class="placeholder border-2 border-white focus-ring focus-ring-warning form-control form-control-sm my-2" type="text" placeholder="Name of the Café" name="name" autofocus="" autocomplete="off" style="background: #18191b;color: #ffffff;">
+            <input class="placeholder border-2 border-white focus-ring focus-ring-warning form-control form-control-sm my-2" type="url" name="map_url" placeholder="Google Maps URL" autocomplete="off" style="background: #18191b;color: #ffffff;" inputmode="url">
+            <input class="placeholder border-2 border-white focus-ring focus-ring-warning form-control form-control-sm my-2" type="url" name="img_url" placeholder="Image URL" autocomplete="off" style="color: #ffffff;background: #18191b;" inputmode="url">
+            <input class="placeholder border-2 border-white focus-ring focus-ring-warning form-control form-control-sm my-2" type="text" placeholder="Location" name="location" autocomplete="off" style="background: #18191b;color: #ffffff;">
+            <input class="placeholder border-2 border-white focus-ring focus-ring-warning form-control form-control-sm my-2" type="text" placeholder="Number of Seats (e.g. 30, 20-30 or 30+)" name="seats" autocomplete="off" style="background: #18191b;color: #ffffff;">
+            <input class="placeholder border-2 border-white focus-ring focus-ring-warning form-control form-control-sm my-2" type="text" placeholder="Coffee Price (for an Espresso - e.g. 2.35)" name="coffee_price" autocomplete="off" style="background: #18191b;color: #ffffff;">
+            <div class="text-nowrap text-start d-table ms-auto me-auto">
+                <div class="d-table-row">
+                    <div class="d-table-cell p-3">
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="formCheck-1" name="has_sockets" value="1"><label class="form-check-label text-white" for="formCheck-1"><i class="fa fa-plug"></i>&nbsp;Wall Socket Availability</label></div>
+                    </div>
+                    <div class="d-table-cell p-3">
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="formCheck-4" name="has_wifi" value="1"><label class="form-check-label text-white d-inline-block" for="formCheck-4"><i class="fa fa-wifi"></i>&nbsp;WiFi</label></div>
+                    </div>
+                </div>
+                <div class="d-table-row">
+                    <div class="d-table-cell p-3">
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="formCheck-3" name="can_take_calls" value="1"><label class="form-check-label text-white" for="formCheck-3"><i class="fa fa-phone"></i>&nbsp;Can Take Calls</label></div>
+                    </div>
+                    <div class="d-table-cell p-3">
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="formCheck-2" name="has_toilet" value="1"><label class="form-check-label text-white" for="formCheck-2"><i class="fas fa-toilet-paper"></i>&nbsp;Toilet Availability</label></div>
+                    </div>
+                </div>
+            </div><button class="btn btn-success btn-lg text-nowrap mt-4" type="submit">Submit Café</button>
+        </form>
+    </div>
+
+{% include 'footer.html' %}

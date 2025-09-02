@@ -17,11 +17,10 @@
                         <div class="card-body px-3 py-3" style="background: #20282f;border-radius: 7px;">
                             <h4 class="fw-bold text-center mb-2" style="font-family: Merriweather, serif;color: #ffda16;">{{ cafe.name }}</h4>
                             <h6 class="text-center text-body mb-3">{{ cafe.location }}</h6>
-                            <h6 class="text-center my-2"><a class="text-decoration-none text-start link-success"  target="_blank" href={{ cafe.map_url }}><i class="fa fa-map-marker text-danger"></i>&nbsp; Maps</a></h6>
+                            <h6 class="text-center my-2"><a class="text-decoration-none text-start"  target="_blank" style="color: #31d023" href={{ cafe.map_url }}><i class="fa fa-map-marker text-danger"></i>&nbsp; Maps</a></h6>
                             <div class="d-table w-100 ms-auto me-auto mt-3 px-0">
 
                                 <div class="d-table-row w-100">
-
                                     {% if cafe.has_wifi == 0 %}
                                         <div class="text-nowrap text-dark-emphasis d-table-cell w-50">
                                     {% elif cafe.has_wifi == 1 %}
@@ -37,11 +36,9 @@
                                     {% endif %}
                                         <p class="text-center mb-2" title="Wall Socket Availability"><i class="fa fa-plug"></i><br>Sockets</p>
                                     </div>
-
                                 </div>
 
                                 <div class="d-table-row w-100">
-
                                     {% if cafe.has_toilet == 0 %}
                                         <div class="text-nowrap text-dark-emphasis d-table-cell w-50">
                                     {% elif cafe.has_toilet == 1 %}
@@ -55,10 +52,8 @@
                                     {% elif cafe.can_take_calls == 1 %}
                                         <div class="text-nowrap text-white d-table-cell w-50">
                                     {% endif %}
-                                    <div class="text-nowrap text-white d-table-cell w-50">
                                         <p class="text-center mb-2" title="Safe To Take Calls"><i class="fa fa-phone"></i><br>Can Take Calls</p>
                                     </div>
-
                                 </div>
 
                                 <div class="d-table-row w-100">

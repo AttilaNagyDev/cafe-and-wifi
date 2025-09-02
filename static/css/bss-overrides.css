@@ -189,6 +189,10 @@
     text-decoration: underline;
 }
 
+.footer-icon {
+    fill: white;
+}
+
 /*.nav-link:hover {*/
 /*    color: #ffda16;*/
 /*}*/

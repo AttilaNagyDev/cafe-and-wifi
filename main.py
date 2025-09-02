@@ -83,5 +83,11 @@ def all_cafes():
     return render_template('all_cafes.html', cafes=cafes)
 
 
+@app.route('/random_cafe')
+def random_cafe():
+    cafe = random.choice(Cafes.query.all())
+    return render_template('random_cafe.html', cafe=cafe)
+
+
 if __name__ == '__main__':
     app.run(debug=True)

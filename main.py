@@ -150,6 +150,23 @@ def register():
     return render_template('register.html', form=form)
 
 
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+
+    form = LoginForm()
+
+    if form.validate_on_submit():
+
+        # First check if the user email is already registered in the database
+        existing_user = User.query.filter_by(email=form.email.data).first()
+
+        # If the user exists in the database and the entered password matches with the record, login user
+        if existing_user and check_password_hash(existing_user.hashed_password, form.password.data):
+            login_user(existing_user)
+            return redirect(url_for('home'))
+
+    return render_template('login.html', form=form)
+
 
 if __name__ == '__main__':
     app.run(debug=True)

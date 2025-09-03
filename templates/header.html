@@ -29,7 +29,7 @@
                     <li class="nav-item me-0 pe-0 mb-0 pb-0 dropdown"><a class="nav-link text-nowrap link-light d-print-none ps-3 me-0 pe-3 pb-3 dropdown-toggle" id="dropDownMenuLink" href="#" title="Search Café by Area" data-bs-toggle="dropdown" aria-expanded="false" role="button"><i class="fa fa-search m-2"></i>Search</a>
                         <ul class="text-center mb-3 dropdown-menu" aria-labelledby="dropDownMenuLink">
                             {% for location in LOCATIONS %}
-                            <li><a class="dropdown-item" href="">{{ location }}</a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('search_cafe', location=location) }}">{{ location }}</a></li>
                             {% endfor %}
                         </ul>
                     </li>

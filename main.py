@@ -90,7 +90,7 @@ def locations():
 @app.route('/')
 def home():
     locations()
-    return render_template('index.html', current_user=current_user)
+    return render_template('index.html')
 
 
 @app.route('/all_cafes')
@@ -161,9 +161,21 @@ def login():
         existing_user = User.query.filter_by(email=form.email.data).first()
 
         # If the user exists in the database and the entered password matches with the record, login user
-        if existing_user and check_password_hash(existing_user.hashed_password, form.password.data):
-            login_user(existing_user)
-            return redirect(url_for('home'))
+        if existing_user:
+
+            # Check entered password with the database record
+            checked_password = check_password_hash(existing_user.hashed_password, form.password.data)
+
+            if checked_password:
+                login_user(existing_user)
+                return redirect(url_for('home'))
+            else:
+                flash("Wrong password")
+                return redirect(url_for('login'))
+
+        else:
+            flash("This email is not registered yet")
+            return redirect(url_for('register'))
 
     return render_template('login.html', form=form)
 

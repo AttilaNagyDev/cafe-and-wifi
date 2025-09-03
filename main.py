@@ -18,6 +18,9 @@ app.config.from_object(Config)
 # Make 'year' variable available in all templates
 app.jinja_env.globals['year'] = date.today().strftime('%Y')
 
+# Global Locations list
+LOCATIONS = []
+app.jinja_env.globals['LOCATIONS'] = LOCATIONS
 
 # -------------------------------------------- LOGIN MANAGER CONFIGURATION ---------------------------------------------
 # Configure Flask-Login's Login Manager
@@ -71,14 +74,26 @@ with app.app_context():
     db.create_all()
 
 
+# LOCATION COLLECTING
+def locations():
+    global LOCATIONS
+
+    all_locations = Cafes.query.order_by(Cafes.location).all()
+    for cafe in all_locations:
+        if cafe.location not in LOCATIONS:
+            LOCATIONS.append(cafe.location)
+
+
 # ------------------------------------------------ APP ROUTES (VISITOR) ------------------------------------------------
 @app.route('/')
 def home():
+    locations()
     return render_template('index.html')
 
 
 @app.route('/all_cafes')
 def all_cafes():
+    locations()
     cafes = Cafes.query.all()
     return render_template('all_cafes.html', cafes=cafes)
 

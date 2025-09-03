@@ -1,149 +1,79 @@
 {% include 'header.html' %}
 
     <div class="container mt-4 mb-5">
-        <h1 class="text-center mt-6" style="color: #ffda16;font-family: Merriweather, serif;">Search for Cafés in {{}}</h1>
-        <h5 class="text-center text-success mb-5"><span style="color: rgba(var(--bs-success-rgb),var(--bs-text-opacity));">Here are all the Cafés in our records in the area</span></h5>
+        <h1 class="text-center mt-6" style="color: #ffda16;font-family: Merriweather, serif;">
+            Search results in {{ location }}
+        </h1>
+        <h5 class="text-center mb-5">
+            <span style="color: #31d023">Here are all Cafés from our database in your search area
+            </span>
+        </h5>
         <div class="row gy-4 row-cols-1 row-cols-md-2 row-cols-xl-3">
-            <div class="col">
-                <div class="card"><img class="object-fit-cover card-img-top w-100 d-block" style="height: 200px;" src="https://www.atlondonbridge.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2F0gskmdyt0zxy%2F6gW2NedXqtU3pIaVjAjdh5%2F85064d204402e9b109614abecb19b38c%2Fc.jpg%3Fw%3D1200%26q%3D80%26fm%3Djpg%26fl%3Dprogressive&amp;w=3840&amp;q=75">
-                    <div class="card-body bg-body px-3 py-3">
-                        <h4 class="fw-bold text-center mb-2" style="font-family: Merriweather, serif;color: #ffda16;">Science Gallery London</h4>
-                        <h6 class="text-center text-body mb-3">London Bridge</h6>
-                        <h6 class="text-center my-2"><a class="text-decoration-none text-start link-success" href="https://maps.app.goo.gl/SJ7KGv1Djh7VGSo2A" target="_blank"><i class="fa fa-map-marker text-danger"></i>&nbsp; Maps</a></h6>
-                        <div class="d-table w-100 ms-auto me-auto mt-3 px-0">
-                            <div class="d-table-row w-100">
-                                <div class="text-nowrap text-dark-emphasis d-table-cell w-50">
-                                    <p class="text-center mb-2" title="WiFi Availability"><i class="fa fa-wifi"></i><br>WiFi</p>
+
+            {% for cafe in cafes %}
+                {% if cafes|length == 1 %}
+                <div class="col ms-auto me-auto">
+                {% else %}
+                <div class="col">
+                {% endif %}
+                    <div class="card" style="box-shadow: 3px 3px 10px 0 #000000;border-radius: 10px;">
+                        <img class="object-fit-cover card-img-top w-100 d-block" style="height: 200px;border-radius: 10px 10px 0 0;" alt="Cafe Image" src="{{ cafe.img_url }}" >
+                        <div class="card-body px-3 py-3" style="background: #20282f;border-radius: 7px;">
+                            <h4 class="fw-bold text-center mb-2" style="font-family: Merriweather, serif;color: #ffda16;">{{ cafe.name }}</h4>
+                            <h6 class="text-center text-body mb-3">{{ cafe.location }}</h6>
+                            <h6 class="text-center my-2"><a class="text-decoration-none text-start"  target="_blank" style="color: #31d023" href={{ cafe.map_url }}><i class="fa fa-map-marker text-danger"></i>&nbsp; Maps</a></h6>
+                            <div class="d-table w-100 ms-auto me-auto mt-3 px-0">
+
+                                <div class="d-table-row w-100">
+                                    {% if cafe.has_wifi == 0 %}
+                                        <div class="text-nowrap text-dark-emphasis d-table-cell w-50">
+                                    {% elif cafe.has_wifi == 1 %}
+                                        <div class="text-nowrap text-white d-table-cell w-50">
+                                    {% endif %}
+                                        <p class="text-center mb-2" title="WiFi Availability"><i class="fa fa-wifi"></i><br>WiFi</p>
+                                    </div>
+
+                                    {% if cafe.has_sockets == 0 %}
+                                        <div class="text-nowrap text-dark-emphasis d-table-cell w-50">
+                                    {% elif cafe.has_sockets == 1 %}
+                                        <div class="text-nowrap text-white d-table-cell w-50">
+                                    {% endif %}
+                                        <p class="text-center mb-2" title="Wall Socket Availability"><i class="fa fa-plug"></i><br>Sockets</p>
+                                    </div>
                                 </div>
-                                <div class="text-nowrap text-white d-table-cell w-50">
-                                    <p class="text-center mb-2" title="Wall Socket Availability"><i class="fa fa-plug"></i><br>Sockets</p>
+
+                                <div class="d-table-row w-100">
+                                    {% if cafe.has_toilet == 0 %}
+                                        <div class="text-nowrap text-dark-emphasis d-table-cell w-50">
+                                    {% elif cafe.has_toilet == 1 %}
+                                        <div class="text-nowrap text-white d-table-cell w-50">
+                                    {% endif %}
+                                        <p class="text-center mb-2" title="Toilet Availability"><i class="fas fa-toilet-paper"></i><br>Toilet</p>
+                                    </div>
+
+                                    {% if cafe.can_take_calls == 0 %}
+                                        <div class="text-nowrap text-dark-emphasis d-table-cell w-50">
+                                    {% elif cafe.can_take_calls == 1 %}
+                                        <div class="text-nowrap text-white d-table-cell w-50">
+                                    {% endif %}
+                                        <p class="text-center mb-2" title="Safe To Take Calls"><i class="fa fa-phone"></i><br>Can Take Calls</p>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="d-table-row w-100">
-                                <div class="text-nowrap text-white d-table-cell w-50">
-                                    <p class="text-center mb-2" title="Toilet Availability"><i class="fas fa-toilet-paper"></i><br>Toilet</p>
-                                </div>
-                                <div class="text-nowrap text-white d-table-cell w-50">
-                                    <p class="text-center mb-2" title="Safe To Take Calls"><i class="fa fa-phone"></i><br>Can Take Calls</p>
-                                </div>
-                            </div>
-                            <div class="d-table-row w-100">
-                                <div class="text-nowrap text-white d-table-cell w-50">
-                                    <p class="text-center" title="Seats Availablility"><i class="fas fa-chair"></i><br>50+</p>
-                                </div>
-                                <div class="text-nowrap text-white d-table-cell w-50">
-                                    <p class="text-center" title="Coffee Price"><i class="fa fa-coffee"></i><br>£2.40</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="card"><img class="object-fit-cover card-img-top w-100 d-block" style="height: 200px;" src="https://www.peckhamfestival.org/wp-content/uploads/2019/08/social-scaled-uai-2064x1375.webp">
-                    <div class="card-body bg-body px-3 py-3">
-                        <h4 class="fw-bold text-center mb-2" style="font-family: Merriweather, serif;color: #ffda16;">Social - Copeland Road</h4>
-                        <h6 class="text-center text-body mb-3">Peckham</h6>
-                        <h6 class="text-center my-2"><a class="text-decoration-none text-start link-success" href="https://maps.app.goo.gl/FGdz29VYCKDcrgTX9" target="_blank"><i class="fa fa-map-marker text-danger"></i>&nbsp; Maps</a></h6>
-                        <div class="d-table w-100 ms-auto me-auto mt-3 px-0">
-                            <div class="d-table-row w-100">
-                                <div class="text-nowrap text-white d-table-cell w-50">
-                                    <p class="text-center mb-2" title="WiFi Availability"><i class="fa fa-wifi"></i><br>WiFi</p>
-                                </div>
-                                <div class="text-nowrap text-white d-table-cell w-50">
-                                    <p class="text-center mb-2" title="Wall Socket Availability"><i class="fa fa-plug"></i><br>Sockets</p>
-                                </div>
-                            </div>
-                            <div class="d-table-row w-100">
-                                <div class="text-nowrap text-white d-table-cell w-50">
-                                    <p class="text-center mb-2" title="Toilet Availability"><i class="fas fa-toilet-paper"></i><br>Toilet</p>
-                                </div>
-                                <div class="text-nowrap text-dark-emphasis d-table-cell w-50">
-                                    <p class="text-center mb-2" title="Safe To Take Calls"><i class="fa fa-phone"></i><br>Can Take Calls</p>
-                                </div>
-                            </div>
-                            <div class="d-table-row w-100">
-                                <div class="text-nowrap text-white d-table-cell w-50">
-                                    <p class="text-center" title="Seats Availablility"><i class="fas fa-chair"></i><br>20-30</p>
-                                </div>
-                                <div class="text-nowrap text-white d-table-cell w-50">
-                                    <p class="text-center" title="Coffee Price"><i class="fa fa-coffee"></i><br>£2.75</p>
+
+                                <div class="d-table-row w-100">
+                                    <div class="text-nowrap text-white d-table-cell w-50">
+                                        <p class="text-center" title="Seats Availability"><i class="fas fa-chair"></i><br>{{ cafe.seats }}</p>
+                                    </div>
+
+                                    <div class="text-nowrap text-white d-table-cell w-50">
+                                        <p class="text-center" title="Coffee Price"><i class="fa fa-coffee"></i><br>{{ cafe.coffee_price }}</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="col">
-                <div class="card"><img class="object-fit-cover card-img-top w-100 d-block" style="height: 200px;" src="https://static.independent.co.uk/s3fs-public/thumbnails/image/2015/10/24/21/22-old-spike-roastery.jpg?quality=75&amp;width=1368&amp;crop=3%3A2%2Csmart&amp;auto=webp">
-                    <div class="card-body bg-body px-3 py-3">
-                        <h4 class="fw-bold text-center mb-2" style="font-family: Merriweather, serif;color: #ffda16;">Old Spike Roastery</h4>
-                        <h6 class="text-center text-body mb-3">Peckham</h6>
-                        <h6 class="text-center my-2"><a class="text-decoration-none text-start link-success" href="https://maps.app.goo.gl/vvoLzLCu9sHUMBHa7" target="_blank"><i class="fa fa-map-marker text-danger"></i>&nbsp; Maps</a></h6>
-                        <div class="d-table w-100 ms-auto me-auto mt-3 px-0">
-                            <div class="d-table-row w-100">
-                                <div class="text-nowrap text-white d-table-cell w-50">
-                                    <p class="text-center mb-2" title="WiFi Availability"><i class="fa fa-wifi"></i><br>WiFi</p>
-                                </div>
-                                <div class="text-nowrap text-white d-table-cell w-50">
-                                    <p class="text-center mb-2" title="Wall Socket Availability"><i class="fa fa-plug"></i><br>Sockets</p>
-                                </div>
-                            </div>
-                            <div class="d-table-row w-100">
-                                <div class="text-nowrap text-dark-emphasis d-table-cell w-50">
-                                    <p class="text-center mb-2" title="Toilet Availability"><i class="fas fa-toilet-paper"></i><br>Toilet</p>
-                                </div>
-                                <div class="text-nowrap text-dark-emphasis d-table-cell w-50">
-                                    <p class="text-center mb-2" title="Safe To Take Calls"><i class="fa fa-phone"></i><br>Can Take Calls</p>
-                                </div>
-                            </div>
-                            <div class="d-table-row w-100">
-                                <div class="text-nowrap text-white d-table-cell w-50">
-                                    <p class="text-center" title="Seats Availablility"><i class="fas fa-chair"></i><br>0-10</p>
-                                </div>
-                                <div class="text-nowrap text-white d-table-cell w-50">
-                                    <p class="text-center" title="Coffee Price"><i class="fa fa-coffee"></i><br>£2.80</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="card"><img class="object-fit-cover card-img-top w-100 d-block" style="height: 200px;" src="https://onthegrid.city/imager/s3_amazonaws_com/onthegrid.city/assets/grid/london/bermondsey-street/fuckoffee/Fuckoffee-05_299006722e285f47655d17d1c9136337.jpg">
-                    <div class="card-body bg-body px-3 py-3">
-                        <h4 class="fw-bold text-center mb-2" style="font-family: Merriweather, serif;color: #ffda16;">Fuckoffee Bermondsey</h4>
-                        <h6 class="text-center text-body mb-3">Bermondsey</h6>
-                        <h6 class="text-center my-2"><a class="text-decoration-none text-start link-success" href="https://maps.app.goo.gl/K1v3zzXu1xq1Vm8v7" target="_blank"><i class="fa fa-map-marker text-danger"></i>&nbsp; Maps</a></h6>
-                        <div class="d-table w-100 ms-auto me-auto mt-3 px-0">
-                            <div class="d-table-row w-100">
-                                <div class="text-nowrap text-white d-table-cell w-50">
-                                    <p class="text-center mb-2" title="WiFi Availability"><i class="fa fa-wifi"></i><br>WiFi</p>
-                                </div>
-                                <div class="text-nowrap text-white d-table-cell w-50">
-                                    <p class="text-center mb-2" title="Wall Socket Availability"><i class="fa fa-plug"></i><br>Sockets</p>
-                                </div>
-                            </div>
-                            <div class="d-table-row w-100">
-                                <div class="text-nowrap text-white d-table-cell w-50">
-                                    <p class="text-center mb-2" title="Toilet Availability"><i class="fas fa-toilet-paper"></i><br>Toilet</p>
-                                </div>
-                                <div class="text-nowrap text-dark-emphasis d-table-cell w-50">
-                                    <p class="text-center mb-2" title="Safe To Take Calls"><i class="fa fa-phone"></i><br>Can Take Calls</p>
-                                </div>
-                            </div>
-                            <div class="d-table-row w-100">
-                                <div class="text-nowrap text-white d-table-cell w-50">
-                                    <p class="text-center" title="Seats Availablility"><i class="fas fa-chair"></i><br>20-30</p>
-                                </div>
-                                <div class="text-nowrap text-white d-table-cell w-50">
-                                    <p class="text-center" title="Coffee Price"><i class="fa fa-coffee"></i><br>£2.65</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            {% endfor %}
         </div>
     </div>
 

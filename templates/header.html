@@ -40,11 +40,11 @@
 
                     {% if current_user.is_authenticated == False %}
                         <li class="nav-item"><a class="nav-link text-nowrap link-info d-print-none ps-3 me-0 pe-3 pb-3" href="{{ url_for('register') }}" title="Register"><i class="fa fa-user-plus m-2"></i>Register</a></li>
-                        <li class="nav-item"><a class="nav-link text-nowrap link-info d-print-none ps-3 me-0 pe-3 pb-3" href="" title="Login"><i class="fa fa-user m-2"></i>Login</a></li>
+                        <li class="nav-item"><a class="nav-link text-nowrap link-info d-print-none ps-3 me-0 pe-3 pb-3" href="{{ url_for('login') }}" title="Login"><i class="fa fa-user m-2"></i>Login</a></li>
                     {% endif %}
 
                     {% if current_user.is_authenticated == True %}
-                        <li class="nav-item"><a class="nav-link text-nowrap link-info d-print-none ps-3 me-0 pe-3 pb-3" href="" title="Logout"><i class="fa fa-sign-out text-info m-2"></i>Logout</a></li>
+                        <li class="nav-item"><a class="nav-link text-nowrap link-info d-print-none ps-3 me-0 pe-3 pb-3" href="{{ url_for('logout') }}" title="Logout"><i class="fa fa-sign-out text-info m-2"></i>Logout</a></li>
                     {% endif %}
                 </ul>
             </div>

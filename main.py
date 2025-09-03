@@ -104,5 +104,11 @@ def random_cafe():
     return render_template('random_cafe.html', cafe=cafe)
 
 
+@app.route('/search_cafe/<location>')
+def search_cafe(location):
+    cafes = Cafes.query.filter_by(location=location).all()
+    return render_template('search_cafe.html', cafes=cafes, location=location)
+
+
 if __name__ == '__main__':
     app.run(debug=True)

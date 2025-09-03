@@ -1,11 +1,13 @@
 from datetime import date
 import random
-from flask import Flask, render_template
+from flask import Flask, render_template, redirect, url_for, flash, request
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy import Integer, String, Boolean, Float
-from flask_login import UserMixin, LoginManager
+from flask_login import UserMixin, LoginManager, current_user, login_user, logout_user, login_required
+from werkzeug.security import generate_password_hash, check_password_hash
 from config import Config
+from forms import RegisterForm, LoginForm
 
 
 # ---------------------------------------------- FLASK APP INITIALIZATION ----------------------------------------------
@@ -88,7 +90,7 @@ def locations():
 @app.route('/')
 def home():
     locations()
-    return render_template('index.html')
+    return render_template('index.html', current_user=current_user)
 
 
 @app.route('/all_cafes')
@@ -108,6 +110,45 @@ def random_cafe():
 def search_cafe(location):
     cafes = Cafes.query.filter_by(location=location).all()
     return render_template('search_cafe.html', cafes=cafes, location=location)
+
+
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+
+    form = RegisterForm()
+
+    if form.validate_on_submit():
+
+        # Check if user already exists in the database
+        existing_user = User.query.filter_by(email=form.email.data).first()
+
+        if existing_user:
+            flash('This email is already registered')
+            return redirect(url_for('register'))
+        else:
+            name = form.name.data
+            email = form.email.data
+            password_1 = form.password_1.data
+            password_2 = form.password_2.data
+
+            # Check if passwords match
+            if password_1 != password_2:
+                flash('Passwords do not match')
+                return redirect(url_for('register'))
+            else:
+                hashed_password = generate_password_hash(password_1, method='pbkdf2:sha256', salt_length=8)
+
+            # If everything is good, register user to the database
+            new_user = User(name=name, email=email, hashed_password=hashed_password)
+            db.session.add(new_user)
+            db.session.commit()
+
+            login_user(new_user)
+
+            return redirect(url_for('home'))
+
+    return render_template('register.html', form=form)
+
 
 
 if __name__ == '__main__':

@@ -19,6 +19,7 @@ class RegisterForm(FlaskForm):
 
 # LoginForm to log in user
 class LoginForm(FlaskForm):
-    email = EmailField(validators=[DataRequired(message="Your email is required to login"), Email()])
+    email = EmailField(validators=[DataRequired(message="Your email is required to login"),
+                                   Email("Please enter a valid email")])
     password = PasswordField(validators=[DataRequired(message="Your password is required to login")])
     submit = SubmitField()

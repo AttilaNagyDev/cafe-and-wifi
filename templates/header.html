@@ -39,7 +39,7 @@
                     {% endif %}
 
                     {% if current_user.is_authenticated == False %}
-                        <li class="nav-item"><a class="nav-link text-nowrap link-info d-print-none ps-3 me-0 pe-3 pb-3" href="" title="Register"><i class="fa fa-user-plus m-2"></i>Register</a></li>
+                        <li class="nav-item"><a class="nav-link text-nowrap link-info d-print-none ps-3 me-0 pe-3 pb-3" href="{{ url_for('register') }}" title="Register"><i class="fa fa-user-plus m-2"></i>Register</a></li>
                         <li class="nav-item"><a class="nav-link text-nowrap link-info d-print-none ps-3 me-0 pe-3 pb-3" href="" title="Login"><i class="fa fa-user m-2"></i>Login</a></li>
                     {% endif %}
 

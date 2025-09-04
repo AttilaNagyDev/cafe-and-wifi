@@ -119,6 +119,12 @@ def add_cafe():
 
     form = AddCafeForm()
 
+    all_cafe_names = [cafe.name for cafe in Cafes.query.all()]
+
+    if form.name.data in all_cafe_names:
+        flash('This Café is already on the list')
+        return redirect(url_for('add_cafe'))
+
     if form.validate_on_submit():
 
         name = form.name.data

@@ -3,7 +3,7 @@
     <div class="container mt-4 mb-5">
         <h1 class="text-center mt-6" style="color: #ffda16;font-family: Merriweather, serif;">Add Café</h1>
         <h5 class="text-center text-success mb-5" style="--bs-success: #31d023;--bs-success-rgb: 49,208,35;">Found a new Café? Please share with us 🤩</h5>
-        <form class="text-center mx-4 mx-lg-7 mx-xl-10 px-xl-4 px-xxl-8" action="{{ url_for('add_cafe') }}" method="POST" novalidate>
+        <form class="text-center mx-4 mx-lg-7 mx-xl-10 px-xl-4 px-xxl-8" method="POST" novalidate>
 
             {{ form.hidden_tag() }}
 

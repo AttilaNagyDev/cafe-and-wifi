@@ -1,13 +1,13 @@
 from datetime import date
 import random
-from flask import Flask, render_template, redirect, url_for, flash, request
+from flask import Flask, render_template, redirect, url_for, flash
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy import Integer, String, Boolean, Float
-from flask_login import UserMixin, LoginManager, current_user, login_user, logout_user, login_required
+from flask_login import UserMixin, LoginManager, login_user, logout_user, login_required
 from werkzeug.security import generate_password_hash, check_password_hash
 from config import Config
-from forms import RegisterForm, LoginForm
+from forms import RegisterForm, LoginForm, AddCafeForm
 
 
 # ---------------------------------------------- FLASK APP INITIALIZATION ----------------------------------------------
@@ -58,7 +58,7 @@ class Cafes(db.Model):
     has_toilet: Mapped[bool] = mapped_column(Boolean, nullable=False)
     has_wifi: Mapped[bool] = mapped_column(Boolean, nullable=False)
     can_take_calls: Mapped[bool] = mapped_column(Boolean, nullable=False)
-    seats: Mapped[int] = mapped_column(Integer, nullable=False)
+    seats: Mapped[str] = mapped_column(String(7), nullable=False)
     coffee_price: Mapped[float] = mapped_column(Float, nullable=False)
 
 
@@ -76,7 +76,7 @@ with app.app_context():
     db.create_all()
 
 
-# LOCATION COLLECTING
+# --------------------------------------------------- GET LOCATIONS ----------------------------------------------------
 def locations():
     global LOCATIONS
 
@@ -85,8 +85,10 @@ def locations():
         if cafe.location not in LOCATIONS:
             LOCATIONS.append(cafe.location)
 
+    LOCATIONS.sort()
 
-# ------------------------------------------------ APP ROUTES (VISITOR) ------------------------------------------------
+
+# ---------------------------------------------------- APP ROUTES  -----------------------------------------------------
 @app.route('/')
 def home():
     locations()
@@ -112,6 +114,44 @@ def search_cafe(location):
     return render_template('search_cafe.html', cafes=cafes, location=location)
 
 
+@app.route('/add_cafe', methods=['GET', 'POST'])
+def add_cafe():
+
+    form = AddCafeForm()
+
+    if form.validate_on_submit():
+
+        name = form.name.data
+        map_url = form.map_url.data
+        img_url = form.img_url.data
+        location = form.location.data
+        has_sockets = form.has_sockets.data
+        has_toilet = form.has_toilet.data
+        has_wifi = form.has_wifi.data
+        can_take_calls = form.can_take_calls.data
+        seats = form.seats.data
+        coffee_price = form.coffee_price.data
+
+        new_cafe = Cafes(name=name,
+                         map_url=map_url,
+                         img_url=img_url,
+                         location=location,
+                         has_sockets=has_sockets,
+                         has_toilet=has_toilet,
+                         has_wifi=has_wifi,
+                         can_take_calls=can_take_calls,
+                         seats=seats,
+                         coffee_price=coffee_price)
+
+        db.session.add(new_cafe)
+        db.session.commit()
+
+        return redirect(url_for('all_cafes'))
+
+    return render_template('add_cafe.html', form=form)
+
+
+# -------------------------------------------------- USER MANAGEMENT ---------------------------------------------------
 @app.route('/register', methods=['GET', 'POST'])
 def register():
 
@@ -128,15 +168,15 @@ def register():
         else:
             name = form.name.data
             email = form.email.data
-            password_1 = form.password_1.data
-            password_2 = form.password_2.data
+            password = form.password.data
+            confirm_password = form.confirm_password.data
 
             # Check if passwords match
-            if password_1 != password_2:
+            if password != confirm_password:
                 flash('Passwords do not match')
                 return redirect(url_for('register'))
             else:
-                hashed_password = generate_password_hash(password_1, method='pbkdf2:sha256', salt_length=8)
+                hashed_password = generate_password_hash(password, method='pbkdf2:sha256', salt_length=8)
 
             # If everything is good, register user to the database
             new_user = User(name=name, email=email, hashed_password=hashed_password)

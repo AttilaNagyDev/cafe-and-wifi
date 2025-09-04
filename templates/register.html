@@ -8,23 +8,39 @@
             {{ form.hidden_tag() }}
 
             <div class="my-2">
-                {{ form.name(class="placeholder border-2 border-white focus-ring focus-ring-warning form-control form-control-sm", placeholder="Your Name", style="background: #18191b;color: #ffffff;", autofocus=True) }}
+                {% if form.name.errors %}
+                    {{ form.name(class="placeholder border-2 border-danger form-control form-control-sm", placeholder="Your Name", style="background: #18191b;color: #ffffff;", autofocus=True) }}
+                {% else %}
+                    {{ form.name(class="placeholder border-2 border-white form-control form-control-sm frame-in-focus", placeholder="Your Name", style="background: #18191b;color: #ffffff;", autofocus=True) }}
+                {% endif %}
             </div>
 
             <div class="my-2">
-                {{ form.email(class="placeholder border-2 border-white focus-ring focus-ring-warning form-control form-control-sm", placeholder="Your Email", style="background: #18191b;color: #ffffff;") }}
+                {% if form.email.errors %}
+                    {{ form.email(class="placeholder border-2 border-danger form-control form-control-sm", placeholder="Your Email", style="background: #18191b;color: #ffffff;") }}
+                {% else %}
+                    {{ form.email(class="placeholder border-2 border-white form-control form-control-sm frame-in-focus", placeholder="Your Email", style="background: #18191b;color: #ffffff;") }}
+                {% endif %}
             </div>
 
             <div class="my-2">
-                {{ form.password_1(class="placeholder border-2 border-white focus-ring focus-ring-warning form-control form-control-sm", placeholder="Password", style="background: #18191b;color: #ffffff;") }}
+                {% if form.password_1.errors %}
+                    {{ form.password_1(class="placeholder border-2 border-danger form-control form-control-sm", placeholder="Password", style="background: #18191b;color: #ffffff;") }}
+                {% else %}
+                    {{ form.password_1(class="placeholder border-2 border-white form-control form-control-sm frame-in-focus", placeholder="Password", style="background: #18191b;color: #ffffff;") }}
+                {% endif %}
             </div>
 
             <div class="my-2">
-                {{ form.password_2(class="placeholder border-2 border-white focus-ring focus-ring-warning form-control form-control-sm", placeholder="Re-Enter Password", style="background: #18191b;color: #ffffff;") }}
+                {% if form.password_2.errors %}
+                    {{ form.password_2(class="placeholder border-2 border-danger form-control form-control-sm", placeholder="Re-Enter Password", style="background: #18191b;color: #ffffff;") }}
+                {% else %}
+                    {{ form.password_2(class="placeholder border-2 border-white form-control form-control-sm frame-in-focus", placeholder="Re-Enter Password", style="background: #18191b;color: #ffffff;") }}
+                {% endif %}
             </div>
 
 
-            <button class="btn btn-success btn-lg text-nowrap mt-4" type="submit">Register</button>
+            <button class="btn btn-success btn-lg text-nowrap mt-4" type="submit" style="margin-bottom: 30px">Register</button>
         </form>
 
         <!-- Error messages -->

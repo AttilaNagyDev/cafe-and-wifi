@@ -3,32 +3,131 @@
     <div class="container mt-4 mb-5">
         <h1 class="text-center mt-6" style="color: #ffda16;font-family: Merriweather, serif;">Add Café</h1>
         <h5 class="text-center text-success mb-5" style="--bs-success: #31d023;--bs-success-rgb: 49,208,35;">Found a new Café? Please share with us 🤩</h5>
-        <form class="text-center mx-4 mx-lg-7 mx-xl-10 px-xl-4 px-xxl-8">
-            <input class="placeholder border-2 border-white focus-ring focus-ring-warning form-control form-control-sm my-2" type="text" placeholder="Name of the Café" name="name" autofocus="" autocomplete="off" style="background: #18191b;color: #ffffff;">
-            <input class="placeholder border-2 border-white focus-ring focus-ring-warning form-control form-control-sm my-2" type="url" name="map_url" placeholder="Google Maps URL" autocomplete="off" style="background: #18191b;color: #ffffff;" inputmode="url">
-            <input class="placeholder border-2 border-white focus-ring focus-ring-warning form-control form-control-sm my-2" type="url" name="img_url" placeholder="Image URL" autocomplete="off" style="color: #ffffff;background: #18191b;" inputmode="url">
-            <input class="placeholder border-2 border-white focus-ring focus-ring-warning form-control form-control-sm my-2" type="text" placeholder="Location" name="location" autocomplete="off" style="background: #18191b;color: #ffffff;">
-            <input class="placeholder border-2 border-white focus-ring focus-ring-warning form-control form-control-sm my-2" type="text" placeholder="Number of Seats (e.g. 30, 20-30 or 30+)" name="seats" autocomplete="off" style="background: #18191b;color: #ffffff;">
-            <input class="placeholder border-2 border-white focus-ring focus-ring-warning form-control form-control-sm my-2" type="text" placeholder="Coffee Price (for an Espresso - e.g. 2.35)" name="coffee_price" autocomplete="off" style="background: #18191b;color: #ffffff;">
+        <form class="text-center mx-4 mx-lg-7 mx-xl-10 px-xl-4 px-xxl-8" action="{{ url_for('add_cafe') }}" method="POST" novalidate>
+
+            {{ form.hidden_tag() }}
+
+            <div class="my-2">
+                {% if form.name.errors %}
+                    {{ form.name(class="placeholder border-2 border-danger form-control form-control-sm", placeholder="Café Name", style="background: #18191b;color: #ffffff;", autofocus=True) }}
+                {% else %}
+                    {{ form.name(class="placeholder border-2 border-white form-control form-control-sm frame-in-focus", placeholder="Café Name", style="background: #18191b;color: #ffffff;", autofocus=True) }}
+                {% endif %}
+            </div>
+
+            <div class="my-2">
+                {% if form.map_url.errors %}
+                    {{ form.map_url(class="placeholder border-2 border-danger form-control form-control-sm", placeholder="Maps Link", style="background: #18191b;color: #ffffff;", autofocus=True) }}
+                {% else %}
+                    {{ form.map_url(class="placeholder border-2 border-white form-control form-control-sm frame-in-focus", placeholder="Maps Link", style="background: #18191b;color: #ffffff;", autofocus=True) }}
+                {% endif %}
+            </div>
+
+            <div class="my-2">
+                {% if form.img_url.errors %}
+                    {{ form.img_url(class="placeholder border-2 border-danger form-control form-control-sm", placeholder="Cover Image Link", style="background: #18191b;color: #ffffff;", autofocus=True) }}
+                {% else %}
+                    {{ form.img_url(class="placeholder border-2 border-white form-control form-control-sm frame-in-focus", placeholder="Cover Image Link", style="background: #18191b;color: #ffffff;", autofocus=True) }}
+                {% endif %}
+            </div>
+
+            <div class="my-2">
+                {% if form.location.errors %}
+                    {{ form.location(class="placeholder border-2 border-danger form-control form-control-sm", placeholder="Café Area Name", style="background: #18191b;color: #ffffff;", autofocus=True) }}
+                {% else %}
+                    {{ form.location(class="placeholder border-2 border-white form-control form-control-sm frame-in-focus", placeholder="Café Area Name", style="background: #18191b;color: #ffffff;", autofocus=True) }}
+                {% endif %}
+            </div>
+
+            <div class="my-2">
+                {% if form.seats.errors %}
+                    {{ form.seats(class="placeholder border-2 border-danger form-control form-control-sm", placeholder="Number of Seats (e.g. 30, 20-30 or 30+)", style="background: #18191b;color: #ffffff;", autofocus=True) }}
+                {% else %}
+                    {{ form.seats(class="placeholder border-2 border-white form-control form-control-sm frame-in-focus", placeholder="Number of Seats (e.g. 30, 20-30 or 30+)", style="background: #18191b;color: #ffffff;", autofocus=True) }}
+                {% endif %}
+            </div>
+
+            <div class="my-2">
+                {% if form.coffee_price.errors %}
+                    {{ form.coffee_price(class="placeholder border-2 border-danger form-control form-control-sm", placeholder="Coffee Price in £ (for an Espresso - e.g. 2.35)", style="background: #18191b;color: #ffffff;", autofocus=True) }}
+                {% else %}
+                    {{ form.coffee_price(class="placeholder border-2 border-white form-control form-control-sm frame-in-focus", placeholder="Coffee Price in £ (for an Espresso - e.g. 2, 2.35)", style="background: #18191b;color: #ffffff;", autofocus=True) }}
+                {% endif %}
+            </div>
+
             <div class="text-nowrap text-start d-table ms-auto me-auto">
                 <div class="d-table-row">
+
                     <div class="d-table-cell p-3">
-                        <div class="form-check"><input class="form-check-input" type="checkbox" id="formCheck-1" name="has_sockets" value="1"><label class="form-check-label text-white" for="formCheck-1"><i class="fa fa-plug"></i>&nbsp;Wall Socket Availability</label></div>
+                        <div class="form-check">
+                            {{ form.has_sockets(class="form-check-input", id="has_sockets") }}
+                            <label class="form-check-label text-white" for="has_sockets">
+                                <i class="fa fa-plug"></i>&nbsp;Wall Socket Availability
+                            </label>
+                        </div>
                     </div>
+
                     <div class="d-table-cell p-3">
-                        <div class="form-check"><input class="form-check-input" type="checkbox" id="formCheck-4" name="has_wifi" value="1"><label class="form-check-label text-white d-inline-block" for="formCheck-4"><i class="fa fa-wifi"></i>&nbsp;WiFi</label></div>
+                        <div class="form-check">
+                            {{ form.has_wifi(class="form-check-input", id="has_wifi") }}
+                            <label class="form-check-label text-white" for="has_wifi">
+                                <i class="fa fa-wifi"></i>&nbsp;WiFi
+                            </label>
+                        </div>
                     </div>
                 </div>
+
                 <div class="d-table-row">
+
                     <div class="d-table-cell p-3">
-                        <div class="form-check"><input class="form-check-input" type="checkbox" id="formCheck-3" name="can_take_calls" value="1"><label class="form-check-label text-white" for="formCheck-3"><i class="fa fa-phone"></i>&nbsp;Can Take Calls</label></div>
+                        <div class="form-check">
+                            {{ form.can_take_calls(class="form-check-input", id="can_take_calls") }}
+                            <label class="form-check-label text-white" for="can_take_calls">
+                                <i class="fa fa-phone"></i>&nbsp;Can Take Calls
+                            </label>
+                        </div>
                     </div>
+
                     <div class="d-table-cell p-3">
-                        <div class="form-check"><input class="form-check-input" type="checkbox" id="formCheck-2" name="has_toilet" value="1"><label class="form-check-label text-white" for="formCheck-2"><i class="fas fa-toilet-paper"></i>&nbsp;Toilet Availability</label></div>
+                        <div class="form-check">
+                            {{ form.has_toilet(class="form-check-input", id="has_toilet") }}
+                            <label class="form-check-label text-white" for="has_toilet">
+                                <i class="fas fa-toilet-paper"></i>&nbsp;Toilet Availability
+                            </label>
+                        </div>
                     </div>
+
                 </div>
-            </div><button class="btn btn-success btn-lg text-nowrap mt-4" type="submit">Submit Café</button>
+            </div>
+
+            <button class="btn btn-success btn-lg text-nowrap mt-4" type="submit" style="margin-bottom: 30px">Submit Café</button>
+
         </form>
+
+        <!-- Error messages -->
+
+{#        {% for error in form.email.errors %}#}
+{#            <p style="width: 90%" class="error-message">#}
+{#                {{ error }}#}
+{#            </p>#}
+{#        {% endfor %}#}
+{##}
+{#        {% for error in form.password.errors %}#}
+{#            <p style="width: 90%" class="error-message">#}
+{#                {{ error }}#}
+{#            </p>#}
+{#        {% endfor %}#}
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p style="width: 90%" class="error-message">
+                        {{ message }}
+                    </p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
     </div>
 
 {% include 'footer.html' %}

@@ -157,6 +157,35 @@ def add_cafe():
     return render_template('add_cafe.html', form=form)
 
 
+
+@app.route('/edit_cafe/<cafe_id>', methods=['GET', 'POST'])
+@login_required
+def edit_cafe(cafe_id):
+
+    # Get Café by its ID
+    cafe_to_edit = db.get_or_404(Cafes, cafe_id)
+
+    # Populate form with the Café's data
+    edit_form = AddCafeForm(obj=cafe_to_edit)
+
+    # If form is filled with valid data, update Café record
+    if edit_form.validate_on_submit():
+        cafe_to_edit.name = edit_form.name.data
+        cafe_to_edit.map_url = edit_form.map_url.data
+        cafe_to_edit.img_url = edit_form.img_url.data
+        cafe_to_edit.location = edit_form.location.data
+        cafe_to_edit.has_sockets = edit_form.has_sockets.data
+        cafe_to_edit.has_toilet = edit_form.has_toilet.data
+        cafe_to_edit.has_wifi = edit_form.has_wifi.data
+        cafe_to_edit.can_take_calls = edit_form.can_take_calls.data
+        cafe_to_edit.seats = edit_form.seats.data
+        cafe_to_edit.coffee_price = edit_form.coffee_price.data
+        db.session.commit()
+        return redirect(url_for('all_cafes'))
+
+    return render_template("add_cafe.html", form=edit_form)
+
+
 # -------------------------------------------------- USER MANAGEMENT ---------------------------------------------------
 @app.route('/register', methods=['GET', 'POST'])
 def register():

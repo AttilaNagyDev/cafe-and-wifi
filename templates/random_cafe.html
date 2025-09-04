@@ -9,7 +9,25 @@
         </h5>
         <div class="row gy-4 row-cols-1 row-cols-md-2 row-cols-xl-3">
             <div class="col ms-auto me-auto">
-                <div class="card" style="box-shadow: 3px 3px 10px #000000;border-radius: 10px;"><img class="object-fit-cover card-img-top w-100 d-block" style="height: 200px;border-radius: 10px 10px 0 0;" alt="Cafe Image" src={{ cafe.img_url }} >
+                <div class="card" style="box-shadow: 3px 3px 10px #000000;border-radius: 10px;">
+                    <img class="object-fit-cover card-img-top w-100 d-block" style="height: 200px;border-radius: 10px 10px 0 0;" alt="Cafe Image" src={{ cafe.img_url }} >
+
+                    <!-- Show Edit and Delete buttons only in Admin mode -->
+                    {% if current_user.is_authenticated %}
+
+                    <!-- Card buttons for Edit and Delete actions -->
+                    <div class="card-buttons">
+                        <a href="{{ url_for('edit_cafe', cafe_id=cafe.id) }}">
+                            <img src="../static/assets/images/edit.svg" alt="Edit Café Info" class="card-button" title="Edit Café Info">
+                        </a>
+
+                        <a href="{{ url_for('delete_cafe', cafe_id=cafe.id) }}">
+                            <img src="../static/assets/images/delete.svg" alt="Delete Café" class="card-button" title="Delete Café">
+                        </a>
+                    </div>
+
+                    {% endif %}
+
                     <div class="card-body px-3 py-3" style="background: #202830;border-radius: 0 0 10px 10px;">
                         <h4 class="fw-bold text-center mb-2" style="font-family: Merriweather, serif;color: #ffda16;">{{ cafe.name }}</h4>
                         <h6 class="text-center text-body mb-3">{{ cafe.location }}</h6>

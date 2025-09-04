@@ -49,9 +49,9 @@
 
             <div class="my-2">
                 {% if form.coffee_price.errors %}
-                    {{ form.coffee_price(class="placeholder border-2 border-danger form-control form-control-sm", placeholder="Coffee Price in £ (for an Espresso - e.g. 2.35)", style="background: #18191b;color: #ffffff;", autofocus=True) }}
+                    {{ form.coffee_price(class="placeholder border-2 border-danger form-control form-control-sm", placeholder="Coffee Price in £ (for an Espresso - e.g. 2 or 2.35)", style="background: #18191b;color: #ffffff;", autofocus=True) }}
                 {% else %}
-                    {{ form.coffee_price(class="placeholder border-2 border-white form-control form-control-sm frame-in-focus", placeholder="Coffee Price in £ (for an Espresso - e.g. 2, 2.35)", style="background: #18191b;color: #ffffff;", autofocus=True) }}
+                    {{ form.coffee_price(class="placeholder border-2 border-white form-control form-control-sm frame-in-focus", placeholder="Coffee Price in £ (for an Espresso - e.g. 2 or 2.35)", style="background: #18191b;color: #ffffff;", autofocus=True) }}
                 {% endif %}
             </div>
 

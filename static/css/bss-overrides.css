@@ -205,3 +205,15 @@
 .frame-in-focus:focus {
     box-shadow: 0 0 3px 3px rgb(55, 42, 238);
 }
+
+.card-button {
+  height: 26px;
+  margin: 5px 5px;
+}
+
+.card-buttons {
+  position: absolute;
+  top: 2px;
+  right: 5px;
+  z-index: 1;
+}

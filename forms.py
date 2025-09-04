@@ -11,7 +11,7 @@ class RegisterForm(FlaskForm):
     email = EmailField(validators=[DataRequired(message="Email is required"),
                                    Email(message="Please enter a valid email")])
     password = PasswordField(validators=[DataRequired(message="Password is required"),
-                                           Length(min=8, message="Password must be at least 8 characters")])
+                                         Length(min=8, message="Password must be at least 8 characters")])
     confirm_password = PasswordField(validators=[DataRequired(message="Password is required"),
                                            Length(min=8, message="Password must be at least 8 characters")])
     submit = SubmitField()

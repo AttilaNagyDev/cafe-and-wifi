@@ -115,6 +115,7 @@ def search_cafe(location):
 
 
 @app.route('/add_cafe', methods=['GET', 'POST'])
+@login_required
 def add_cafe():
 
     form = AddCafeForm()

@@ -24,18 +24,18 @@
             </div>
 
             <div class="my-2">
-                {% if form.password_1.errors %}
-                    {{ form.password_1(class="placeholder border-2 border-danger form-control form-control-sm", placeholder="Password", style="background: #18191b;color: #ffffff;") }}
+                {% if form.password.errors %}
+                    {{ form.password(class="placeholder border-2 border-danger form-control form-control-sm", placeholder="Password", style="background: #18191b;color: #ffffff;") }}
                 {% else %}
-                    {{ form.password_1(class="placeholder border-2 border-white form-control form-control-sm frame-in-focus", placeholder="Password", style="background: #18191b;color: #ffffff;") }}
+                    {{ form.password(class="placeholder border-2 border-white form-control form-control-sm frame-in-focus", placeholder="Password", style="background: #18191b;color: #ffffff;") }}
                 {% endif %}
             </div>
 
             <div class="my-2">
-                {% if form.password_2.errors %}
-                    {{ form.password_2(class="placeholder border-2 border-danger form-control form-control-sm", placeholder="Re-Enter Password", style="background: #18191b;color: #ffffff;") }}
+                {% if form.confirm_password.errors %}
+                    {{ form.confirm_password(class="placeholder border-2 border-danger form-control form-control-sm", placeholder="Confirm Password", style="background: #18191b;color: #ffffff;") }}
                 {% else %}
-                    {{ form.password_2(class="placeholder border-2 border-white form-control form-control-sm frame-in-focus", placeholder="Re-Enter Password", style="background: #18191b;color: #ffffff;") }}
+                    {{ form.confirm_password(class="placeholder border-2 border-white form-control form-control-sm frame-in-focus", placeholder="Confirm Password", style="background: #18191b;color: #ffffff;") }}
                 {% endif %}
             </div>
 
@@ -57,13 +57,13 @@
                 </p>
             {% endfor %}
 
-            {% for error in form.password_1.errors %}
+            {% for error in form.password.errors %}
                 <p style="width: 90%" class="error-message">
                     {{ error }}
                 </p>
             {% endfor %}
 
-            {% for error in form.password_2.errors %}
+            {% for error in form.confirm_password.errors %}
                 <p style="width: 90%" class="error-message">
                     {{ error }}
                 </p>

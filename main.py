@@ -50,7 +50,7 @@ db = SQLAlchemy(app, model_class=Base)
 class Cafes(db.Model):
     __tablename__ = 'cafe'
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    name: Mapped[str] = mapped_column(String(100), nullable=False)
+    name: Mapped[str] = mapped_column(String(100), unique=True, nullable=False)
     map_url: Mapped[str] = mapped_column(String(100), nullable=False)
     img_url: Mapped[str] = mapped_column(String(100), nullable=False)
     location: Mapped[str] = mapped_column(String(50), nullable=False)

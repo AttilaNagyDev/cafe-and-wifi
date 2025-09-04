@@ -186,6 +186,22 @@ def edit_cafe(cafe_id):
     return render_template("add_cafe.html", form=edit_form)
 
 
+@app.route('/delete_cafe/<cafe_id>', methods=['GET', 'POST'])
+@login_required
+def delete_cafe(cafe_id):
+
+    global LOCATIONS
+
+    # Get Café by its ID
+    cafe_to_delete = db.get_or_404(Cafes, cafe_id)
+
+    LOCATIONS.remove(cafe_to_delete.location)
+
+    db.session.delete(cafe_to_delete)
+    db.session.commit()
+    return redirect(url_for('all_cafes'))
+
+
 # -------------------------------------------------- USER MANAGEMENT ---------------------------------------------------
 @app.route('/register', methods=['GET', 'POST'])
 def register():

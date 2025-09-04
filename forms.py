@@ -41,7 +41,8 @@ class AddCafeForm(FlaskForm):
     has_toilet = BooleanField()
     has_wifi = BooleanField()
     can_take_calls = BooleanField()
-    seats = StringField(validators=[DataRequired(message="Seats is required"),
-                                    Length(max=7, message="Keep seats info short (eg. 20, 20-30, 30+)")])
-    coffee_price = FloatField(validators=[DataRequired(message="Coffee price is required")])
+    seats = StringField(validators=[DataRequired(message="Number of seats is required (e.g. 30, 20-30 or 30+)"),
+                                    Length(max=7)])
+    coffee_price = FloatField(validators=[DataRequired(
+        message="Coffee price is required in £ (for an Espresso - e.g. 2 or 2.35)")])
     submit = SubmitField()

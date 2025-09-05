@@ -51,8 +51,8 @@ class Cafes(db.Model):
     __tablename__ = 'cafe'
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     name: Mapped[str] = mapped_column(String(100), unique=True, nullable=False)
-    map_url: Mapped[str] = mapped_column(String(100), nullable=False)
-    img_url: Mapped[str] = mapped_column(String(100), nullable=False)
+    map_url: Mapped[str] = mapped_column(String(250), nullable=False)
+    img_url: Mapped[str] = mapped_column(String(250), nullable=False)
     location: Mapped[str] = mapped_column(String(50), nullable=False)
     has_sockets: Mapped[bool] = mapped_column(Boolean, nullable=False)
     has_toilet: Mapped[bool] = mapped_column(Boolean, nullable=False)
@@ -280,4 +280,5 @@ def logout():
 
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    # app.run(debug=True)  # Only for testing and debugging - NOT FOR PRODUCTION
+    app.run(debug=False)

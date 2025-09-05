@@ -30,10 +30,10 @@ class AddCafeForm(FlaskForm):
     name = StringField(validators=[DataRequired(message="Name is required"),
                                    Length(max=100, message="Name can be maximum 100 characters")])
     map_url = URLField(validators=[DataRequired(message="Maps URL is required"),
-                                   Length(max=100, message="URL can be maximum 100 characters"),
+                                   Length(max=250, message="URL can be maximum 250 characters"),
                                    URL(message="Please enter a valid URL")])
     img_url = URLField(validators=[DataRequired(message="Image URL is required"),
-                                   Length(max=100, message="URL can be maximum 100 characters"),
+                                   Length(max=250, message="URL can be maximum 250 characters"),
                                    URL(message="Please enter a valid URL")])
     location = StringField(validators=[DataRequired(message="Location is required"),
                                        Length(max=50, message="Location can be maximum 50 characters")])

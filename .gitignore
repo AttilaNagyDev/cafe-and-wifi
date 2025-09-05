@@ -3,3 +3,7 @@
 __pycache__/
 .venv
 .env
+
+# Normally you don't want to share a database
+#instance/
+#*.db

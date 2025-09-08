@@ -41,6 +41,8 @@ The backend uses Flask, SQLAlchemy, and Flask-Login for user management and data
 
 1. Clone the repository
 2. Install dependencies `pip install -r requirements.txt`
+3. Set up the environment variable "APP_SECRET_KEY" for Flask (create a .env file or set it in your OS)
+4. Run the app with main.py
 
 <br>
 
